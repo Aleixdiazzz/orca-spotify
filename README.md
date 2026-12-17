@@ -1,14 +1,17 @@
-# Now Playing for Orca
+# Music Bar for Orca
 
-Spotify or Apple Music in [Orca](https://github.com/stablyai/orca)'s sidebar, and in your coding
-agents' hands. Home, your library, search, the queue and your devices sit next to your code; a
-status bar item shows the song; and Claude Code, Codex or any script can play, pause, search and
-queue with the `now-playing` command. Not affiliated with Spotify or Apple.
+Control Spotify or Apple Music from [Orca](https://github.com/stablyai/orca)'s status bar, without
+opening the sidebar: previous, play/pause, next and the song, with keyboard shortcuts and palette
+commands for the same. Click the song for the full player, with your library, search, queue and
+devices on Spotify. Claude Code, Codex or any script can drive it too, with the `music-bar` command.
+Not affiliated with Spotify or Apple.
 
-**[Open in Orca →](https://onorca.dev/plugins/bautistapessagno.now-playing)** &nbsp;·&nbsp;
-share link: `orca://plugins/bautistapessagno.now-playing?catalog=community`
+Music Bar is a fork of [Now Playing](https://github.com/BautistaPessagno/orca-spotify) by
+[Bautista Pessagno](https://github.com/BautistaPessagno), who wrote the player, the Spotify and
+Apple Music backends and the agent bridge. This fork adds the status bar buttons, the shortcuts and
+the palette commands.
 
-![Now Playing: the Spotify and Apple Music players side by side, and an agent playing music from a terminal](images/cover.png)
+![Music Bar: the Spotify and Apple Music players side by side, and an agent playing music from a terminal](images/cover.png)
 
 It reaches Spotify one of two ways:
 
@@ -18,7 +21,7 @@ It reaches Spotify one of two ways:
   app, phone or speaker. Adds Home, your library, search, the queue and device switching. Needs
   Spotify Premium and a Spotify developer app of your own (5 minutes, below).
 
-Pick one under Orca → Settings → Plugins → Now Playing → **Spotify backend** (Auto, desktop app,
+Pick one under Orca → Settings → Plugins → Music Bar → **Spotify backend** (Auto, desktop app,
 Web API), or with the links at the bottom of the panel.
 
 Or use **Apple Music** instead: the Music app on macOS, through AppleScript the same way as the
@@ -33,10 +36,8 @@ had. Apple Music gets the player only: no search, queue, devices or library.
 
 Needs Orca 1.4.248 or newer.
 
-1. Open [the plugin's page](https://onorca.dev/plugins/bautistapessagno.now-playing) and click
-   **Open in Orca**, or in Orca: Settings → Plugins → search **Now Playing** in the community
-   catalog. By hand: **Install plugin** → Git URL →
-   `https://github.com/BautistaPessagno/orca-spotify#v1.2.1`.
+1. In Orca: Settings → Plugins → **Install plugin** → Git URL →
+   `https://github.com/Aleixdiazzz/orca-spotify`.
 2. Full-access plugins need Orca's separate setting that allows them (off by default).
 3. Review what it asks for and click **Enable**. It asks for its own settings (the backend and
    your Client ID) and its own encrypted secrets (the Spotify login).
@@ -47,18 +48,18 @@ The first time you use it, macOS asks whether Orca may control Spotify. Allow it
 the prompt: System Settings → Privacy & Security → Automation → Orca → turn on Spotify.
 
 Apple Music asks the same once, for Music. If you denied it: System Settings → Privacy &
-Security → Automation → Orca → turn on Music. Now Playing never opens either app by itself; the
+Security → Automation → Orca → turn on Music. Music Bar never opens either app by itself; the
 panel offers **Open Spotify** or **Open Music** when it's closed. The button starts the app in the
 background, so Orca keeps the focus, and shows the player once the app answers.
 
 ### Spotify Web API (Linux, Windows, or a Mac by choice)
 
-Open the **Now Playing** panel; it walks you through these steps:
+Open the **Music Bar** panel; it walks you through these steps:
 
 1. Have Spotify Premium. Spotify only lets Premium accounts control playback.
 2. Create an app at [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard).
    Pick "Web API" and accept the Developer Terms.
-3. Add the redirect URI `http://127.0.0.1:43117/callback` to the app. If port 43117 is taken on
+3. Add the redirect URI `http://127.0.0.1:43118/callback` to the app. If port 43118 is taken on
    your computer, change **Redirect port** in the plugin's settings and add that address instead.
 4. Paste the app's **Client ID** into the panel (or into the plugin's settings). The Client ID is
    a public identifier, not a secret; nothing secret is ever pasted.
@@ -99,24 +100,24 @@ Coding agents and scripts on your computer can control Spotify or Apple Music th
 whichever the panel's switch has on:
 
 ```sh
-~/.orca-now-playing/now-playing status
-~/.orca-now-playing/now-playing play "dreams fleetwood mac"      # search, play the best song
-~/.orca-now-playing/now-playing play "lofi beats" --playlist     # or --album, --artist
-~/.orca-now-playing/now-playing play spotify:album:…             # a URI or open.spotify.com link
-~/.orca-now-playing/now-playing pause | next | volume 30 | like | queue | devices
-~/.orca-now-playing/now-playing open                             # start the app if it is closed
-~/.orca-now-playing/now-playing help
+~/.orca-music-bar/music-bar status
+~/.orca-music-bar/music-bar play "dreams fleetwood mac"      # search, play the best song
+~/.orca-music-bar/music-bar play "lofi beats" --playlist     # or --album, --artist
+~/.orca-music-bar/music-bar play spotify:album:…             # a URI or open.spotify.com link
+~/.orca-music-bar/music-bar pause | next | volume 30 | like | queue | devices
+~/.orca-music-bar/music-bar open                             # start the app if it is closed
+~/.orca-music-bar/music-bar help
 ```
 
-![An agent in a terminal plays an album with now-playing](images/agents.png)
+![An agent in a terminal plays an album with music-bar](images/agents.png)
 
 Click **Let your coding agents control Spotify** (or Apple Music) at the bottom of the panel, or turn on
-**Agent skill** in the plugin's settings, to install a `now-playing` skill for Claude Code
+**Agent skill** in the plugin's settings, to install a `music-bar` skill for Claude Code
 (`~/.claude/skills`) and Codex and other agents (`~/.agents/skills`). Then just ask: "put on
 something calm", "skip this", "what's playing?". Turning the setting off removes the skill.
 
 How it works: while the plugin is enabled its worker serves the panel's own requests on a
-`127.0.0.1` port with a random token, and writes both to `~/.orca-now-playing/bridge.json`, which
+`127.0.0.1` port with a random token, and writes both to `~/.orca-music-bar/bridge.json`, which
 only you can read. Browsers can't call it. `play <uri>`, pause, skip, volume and status work with
 the desktop app on a Mac; search, the queue, devices and likes need the Web API. With Apple Music,
 `status`, `play`, `pause`, `next`, `previous`, `shuffle`, `repeat`, `volume` and `seek` work, and
@@ -126,7 +127,7 @@ it off with **Agent access** in the plugin's settings. The CLI needs Node 20 or 
 
 ## Sidebar panel
 
-Open **Now Playing** from the right sidebar's activity bar: cover, title, a seek bar,
+Open **Music Bar** from the right sidebar's activity bar: cover, title, a seek bar,
 play / pause, next, previous, shuffle, repeat and volume. It updates by itself while the music
 plays. With the panel closed, the status bar shows the song.
 
@@ -159,9 +160,9 @@ Your Library: your playlists, Liked Songs, albums, artists and podcasts, each wi
   nothing: the cover is read from the Music app into a temporary file, shrunk with macOS's `sips`,
   and deleted right away.
 - **Collected by the author:** nothing. There is no server, analytics or telemetry.
-- **For agents:** `~/.orca-now-playing/` holds the CLI and `bridge.json` (local address and
+- **For agents:** `~/.orca-music-bar/` holds the CLI and `bridge.json` (local address and
   token, readable only by you; removed when the plugin stops). With **Agent skill** on, a
-  `SKILL.md` in `~/.claude/skills/now-playing` and `~/.agents/skills/now-playing`.
+  `SKILL.md` in `~/.claude/skills/music-bar` and `~/.agents/skills/music-bar`.
 - **Disconnect** at the bottom of the panel deletes the login. You can also remove the app's
   access at [spotify.com/account/apps](https://www.spotify.com/account/apps/).
 
@@ -171,7 +172,7 @@ Your Library: your playlists, Liked Songs, albums, artists and podcasts, each wi
 npm test                  # node:test, no dependencies
 orca plugin validate .
 orca plugin dev load .    # or Settings → Plugins → Development folders…
-orca plugin logs local.now-playing
+orca plugin logs local.music-bar
 ```
 
 Use **Restart** on the plugin row after changing `worker.mjs`.
@@ -190,9 +191,9 @@ Layout:
   commands), `library.mjs` (devices, queue, search, playlists).
 - `src/status-bar.mjs`: the status bar buttons and song; having an item keeps the worker running.
 - `src/commands.mjs`: what those buttons, the palette commands and the shortcuts run.
-- `src/agent-bridge.mjs`: the loopback server agents call, and `~/.orca-now-playing/bridge.json`.
+- `src/agent-bridge.mjs`: the loopback server agents call, and `~/.orca-music-bar/bridge.json`.
 - `src/agent-skill.mjs`, `agent/SKILL.md`: the skill installed for Claude Code and Codex.
-- `bin/now-playing.mjs`: the `now-playing` CLI, copied to `~/.orca-now-playing/`.
+- `bin/music-bar.mjs`: the `music-bar` CLI, copied to `~/.orca-music-bar/`.
 - `src/panel-protocol.mjs`: the handlers the panel calls with `orca.plugin.request`.
 - `src/settle.mjs`: waits for Spotify to apply a command before reading its state.
 - `src/open-app.mjs`: the panel's Open Spotify / Open Music: starts the app, waits for it (or, with

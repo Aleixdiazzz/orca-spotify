@@ -926,7 +926,7 @@
 
     <section class="setup" id="v-setup" hidden>
       <h2 id="setup-title">Connect Spotify</h2>
-      <p id="setup-lead">Now Playing controls Spotify through the Spotify Web API, on any device you play on.</p>
+      <p id="setup-lead">Music Bar controls Spotify through the Spotify Web API, on any device you play on.</p>
       <ol class="steps">
         <li><div><b>Have Spotify Premium.</b><span>Spotify only lets Premium accounts control playback.</span></div></li>
         <li>
@@ -940,7 +940,7 @@
           <div>
             <b>Add this redirect URI to the app.</b>
             <div class="field">
-              <input id="redirect-uri" readonly aria-label="Redirect URI" value="http://127.0.0.1:43117/callback" />
+              <input id="redirect-uri" readonly aria-label="Redirect URI" value="http://127.0.0.1:43118/callback" />
               <button type="button" class="btn small" id="copy-uri">Copy</button>
             </div>
           </div>
@@ -954,7 +954,7 @@
         <li>
           <div>
             <b>Connect, and approve in the browser.</b>
-            <span>Orca asks once whether Now Playing may open accounts.spotify.com.</span>
+            <span>Orca asks once whether Music Bar may open accounts.spotify.com.</span>
             <span><button type="button" class="btn" id="connect" disabled>Connect with Spotify</button></span>
             <div class="status" id="setup-status" role="status"></div>
           </div>
@@ -963,7 +963,7 @@
       </ol>
       <button type="button" class="link" id="setup-cancel" hidden>Not now, back to the player</button>
       <div class="warn" id="keyring-warning" hidden>
-        Orca can’t reach a keyring on this computer, so the login lasts only until Now Playing’s worker stops (5 minutes idle).
+        Orca can’t reach a keyring on this computer, so the login lasts only until Music Bar’s worker stops (5 minutes idle).
         Install gnome-keyring or KWallet to keep it.
       </div>
     </section>
@@ -1077,8 +1077,8 @@
         Spotify ends this login soon (every 6 months). <button type="button" class="link" id="reconnect">Reconnect</button>
       </div>
       <button type="button" class="link attribution" id="attribution" hidden><svg><use href="#i-spotify" /></svg>Content from Spotify</button>
-      <button type="button" class="link agents" id="agents-enable" hidden title="Agents run ~/.orca-now-playing/now-playing; this also installs its skill for Claude Code and Codex"><svg><use href="#i-terminal" /></svg><span id="agents-enable-text">Let your coding agents control Spotify</span></button>
-      <span class="agents" id="agents-on" hidden title="Agents run ~/.orca-now-playing/now-playing. Turn it off under Settings → Plugins → Now Playing."><svg><use href="#i-terminal" /></svg><span id="agents-on-text">Your agents can control Spotify</span></span>
+      <button type="button" class="link agents" id="agents-enable" hidden title="Agents run ~/.orca-music-bar/music-bar; this also installs its skill for Claude Code and Codex"><svg><use href="#i-terminal" /></svg><span id="agents-enable-text">Let your coding agents control Spotify</span></button>
+      <span class="agents" id="agents-on" hidden title="Agents run ~/.orca-music-bar/music-bar. Turn it off under Settings → Plugins → Music Bar."><svg><use href="#i-terminal" /></svg><span id="agents-on-text">Your agents can control Spotify</span></span>
       <span id="connection-age" hidden></span>
       <button type="button" class="link" id="disconnect" hidden>Disconnect</button>
       <button type="button" class="link" id="to-webapi" hidden>Search, queue and devices → use the Spotify Web API</button>
@@ -1095,7 +1095,7 @@
         <button type="button" class="nav-btn" id="mini-play" aria-label="Play"><svg><use href="#i-play" id="mini-play-icon" /></svg></button>
         <div class="bar" aria-hidden="true"><i id="mini-bar"></i></div>
       </div>
-      <nav class="bottom-nav" aria-label="Now Playing">
+      <nav class="bottom-nav" aria-label="Music Bar">
         <button type="button" data-nav="home"><svg><use href="#i-home" /></svg>Home</button>
         <button type="button" data-nav="search"><svg><use href="#i-search" /></svg>Search</button>
         <button type="button" data-nav="playlists"><svg><use href="#i-library" /></svg>Your Library</button>
@@ -1587,7 +1587,7 @@
         $('setup-title').textContent = reconnect ? 'Reconnect Spotify' : 'Connect Spotify'
         $('setup-lead').textContent = reconnect
           ? 'Your Spotify login ended. Connect again to keep controlling playback.'
-          : 'Now Playing controls Spotify through the Spotify Web API, on any device you play on.'
+          : 'Music Bar controls Spotify through the Spotify Web API, on any device you play on.'
         if (conn.redirectUri) $('redirect-uri').value = conn.redirectUri
         if (document.activeElement !== $('client-id') && !$('client-id').value) $('client-id').value = conn.clientId || ''
         $('keyring-warning').hidden = conn.protection !== 'unavailable'
@@ -2585,7 +2585,7 @@
         return request('backend.info').then(function (next) { info = next })
       }
 
-      // Whether agents can use Now Playing; an older worker has no answer, and the link stays hidden.
+      // Whether agents can use Music Bar; an older worker has no answer, and the link stays hidden.
       function loadAgents() {
         return request('agents.info').then(function (next) {
           agents = next && typeof next.access === 'boolean' ? next : null

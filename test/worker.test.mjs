@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { after, test } from 'node:test'
 import activate, { deactivate } from '../worker.mjs'
 
-const home = mkdtempSync(join(tmpdir(), 'now-playing-worker-'))
+const home = mkdtempSync(join(tmpdir(), 'music-bar-worker-'))
 after(() => rmSync(home, { recursive: true, force: true }))
 
 const idle = { id: 'applescript', capabilities: { poll: {} }, settle: { tries: 0, stepMs: 0 }, getState: async () => ({ status: 'stopped', track: null }), command: async () => true }
@@ -77,7 +77,7 @@ test('answers the player panel requests and the agent link', async () => {
 })
 
 test('declares a status bar item, which keeps the worker running for agents', () => {
-  assert.deepEqual(manifest.contributes.statusBarItems.map((item) => item.id), ['previous', 'playpause', 'next', 'now-playing'])
+  assert.deepEqual(manifest.contributes.statusBarItems.map((item) => item.id), ['previous', 'playpause', 'next', 'music-bar'])
 })
 
 test('agent access starts the bridge; agents.enable also turns the skill on', async () => {
@@ -97,7 +97,7 @@ test('every state read updates the status bar', async () => {
   activate(orca, deps)
   await handlers.get('player.state')()
   await deactivate()
-  const update = calls.find((call) => call.method === 'statusBar.update' && call.params.id === 'now-playing' && call.params.visible)
+  const update = calls.find((call) => call.method === 'statusBar.update' && call.params.id === 'music-bar' && call.params.visible)
   assert.equal(update.params.text, 'Song · Band')
 })
 
@@ -118,7 +118,7 @@ test('declares the settings and capabilities the Web API backend needs', () => {
   assert.equal(settings.service.enumLabels.length, 2)
   assert.equal(settings.clientId.type, 'string')
   assert.equal(settings.clientId.maxLength, 64)
-  assert.equal(settings.redirectPort.default, 43117)
+  assert.equal(settings.redirectPort.default, 43118)
   assert.equal(settings.redirectPort.minimum, 1024)
   assert.equal(settings.redirectPort.maximum, 65535)
 })

@@ -32,16 +32,16 @@ test('says why when the player is closed', async () => {
 test('the song opens the panel of whichever copy is running', async () => {
   const runs = []
   const exec = async (file, args) => void runs.push([file, ...args])
-  await createCommands(fakePlayer({}), { key: 'acme.now-playing', cli: 'orca', exec }).showPanel()
-  assert.deepEqual(runs, [['orca', 'plugin', 'open', 'acme.now-playing', '--panel', 'player']])
+  await createCommands(fakePlayer({}), { key: 'acme.music-bar', cli: 'orca', exec }).showPanel()
+  assert.deepEqual(runs, [['orca', 'plugin', 'open', 'acme.music-bar', '--panel', 'player']])
   const failing = createCommands(fakePlayer({}), { key: 'x', cli: 'orca', exec: async () => { throw new Error('ENOENT') } })
   await assert.rejects(failing.showPanel(), /right sidebar/)
 })
 
 test('finds its own key and the Orca CLI', () => {
-  assert.equal(pluginKey('/Users/a/Library/Application Support/orca/plugins/acme.now-playing/99b5ee/', 'now-playing'), 'acme.now-playing')
-  assert.equal(pluginKey('C:\\orca\\plugins\\acme.now-playing\\99b5ee\\', 'now-playing'), 'acme.now-playing')
-  assert.equal(pluginKey('/Users/a/code/orca-spotify/', 'now-playing'), 'local.now-playing')
+  assert.equal(pluginKey('/Users/a/Library/Application Support/orca/plugins/acme.music-bar/99b5ee/', 'music-bar'), 'acme.music-bar')
+  assert.equal(pluginKey('C:\\orca\\plugins\\acme.music-bar\\99b5ee\\', 'music-bar'), 'acme.music-bar')
+  assert.equal(pluginKey('/Users/a/code/orca-spotify/', 'music-bar'), 'local.music-bar')
   assert.equal(orcaCli('/Applications/Orca.app/Contents/Frameworks/Orca Helper.app/Contents/MacOS/Orca Helper'), '/Applications/Orca.app/Contents/Resources/bin/orca')
   assert.equal(orcaCli('/usr/bin/node'), 'orca')
 })

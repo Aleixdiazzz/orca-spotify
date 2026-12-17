@@ -1,4 +1,4 @@
-// Worker side of the Now Playing panel: the handlers the panel calls with
+// Worker side of the Music Bar panel: the handlers the panel calls with
 // `orca.plugin.request(name, input)`. worker.mjs registers each with `orca.panels.handle`.
 //
 //   player.state                              → state

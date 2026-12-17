@@ -26,7 +26,7 @@ function fakeExec(...results) {
 
 const scriptOf = (call) => call.args.filter((_, i) => i % 2 === 1)
 
-const tmp = mkdtempSync(join(tmpdir(), 'now-playing-music-test-'))
+const tmp = mkdtempSync(join(tmpdir(), 'music-bar-music-test-'))
 after(() => rmSync(tmp, { recursive: true, force: true }))
 
 test('parseState reads a playing track, in milliseconds, with all three repeat modes', () => {

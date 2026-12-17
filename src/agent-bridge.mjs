@@ -1,7 +1,7 @@
-// Lets coding agents (and any script you run) control Spotify or Apple Music through Now Playing.
+// Lets coding agents (and any script you run) control Spotify or Apple Music through Music Bar.
 //
 // The worker serves the panel's own requests on a loopback port, and writes where to find it to
-// ~/.orca-now-playing/bridge.json (only you can read it):
+// ~/.orca-music-bar/bridge.json (only you can read it):
 //
 //   { url: 'http://127.0.0.1:<port>', token, pid, version }
 //
@@ -10,7 +10,7 @@
 //   GET  /v1/health    Authorization: Bearer <token>   → { ok: true, version, requests }
 //
 // `name` is one of AGENT_REQUESTS; they answer exactly as they do for the panel (see
-// panel-protocol.mjs). bin/now-playing.mjs wraps this in a CLI and is copied next to bridge.json.
+// panel-protocol.mjs). bin/music-bar.mjs wraps this in a CLI and is copied next to bridge.json.
 //
 // Only this machine can reach it (127.0.0.1), and only with the token. Browsers can't: requests
 // with an Origin header, or a Host other than the loopback address, are refused.
@@ -48,10 +48,10 @@ export const AGENT_REQUESTS = Object.freeze([
 
 const MAX_BODY = 64 * 1024
 
-const WRAPPER = '#!/bin/sh\n# Written by the Now Playing plugin for Orca.\nexec node "$(dirname "$0")/now-playing.mjs" "$@"\n'
+const WRAPPER = '#!/bin/sh\n# Written by the Music Bar plugin for Orca.\nexec node "$(dirname "$0")/music-bar.mjs" "$@"\n'
 const REQUEST_TIMEOUT_MS = 30_000
 
-export const bridgeDir = () => join(homedir(), '.orca-now-playing')
+export const bridgeDir = () => join(homedir(), '.orca-music-bar')
 
 const STATUS_BY_CODE = {
   unauthorized: 401,
@@ -117,7 +117,7 @@ export function createAgentBridge({
   const authorize = (req, port) => {
     // A web page can reach 127.0.0.1 too; it always sends an Origin, and a DNS-rebinding page
     // sends its own Host. Neither gets in.
-    if (req.headers.origin !== undefined) throw new BridgeError('forbidden', 'Browsers may not call Now Playing.')
+    if (req.headers.origin !== undefined) throw new BridgeError('forbidden', 'Browsers may not call Music Bar.')
     const host = String(req.headers.host ?? '')
     if (host !== `127.0.0.1:${port}` && host !== `localhost:${port}`) throw new BridgeError('forbidden', 'Unexpected Host header.')
     const header = String(req.headers.authorization ?? '')
@@ -177,9 +177,9 @@ export function createAgentBridge({
     await writeFile(file, JSON.stringify({ url, token, pid: process.pid, version, port }, null, 2) + '\n', { mode: 0o600 })
     await chmod(file, 0o600).catch(() => {})
     if (cliSource) {
-      // The .mjs keeps Node reading it as a module; `now-playing` is the short name to run.
-      await copyFile(cliSource, join(dir, 'now-playing.mjs'))
-      const wrapper = join(dir, 'now-playing')
+      // The .mjs keeps Node reading it as a module; `music-bar` is the short name to run.
+      await copyFile(cliSource, join(dir, 'music-bar.mjs'))
+      const wrapper = join(dir, 'music-bar')
       await writeFile(wrapper, WRAPPER, { mode: 0o755 })
       await chmod(wrapper, 0o755).catch(() => {})
     }

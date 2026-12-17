@@ -45,34 +45,34 @@ export const serviceOf = (backendId) => (backendId === 'applemusic' ? 'applemusi
 export const SEARCH_TYPES = Object.freeze(['track', 'album', 'artist', 'playlist', 'show', 'episode'])
 
 export const MESSAGES = Object.freeze({
-  unsupported: 'Now Playing controls the Spotify desktop app, which it can only reach on macOS.',
+  unsupported: 'Music Bar controls the Spotify desktop app, which it can only reach on macOS.',
   closed: 'Spotify is not open. Open the Spotify desktop app and try again.',
   permission:
     'Orca is not allowed to control Spotify. Open System Settings → Privacy & Security → Automation, turn on Spotify under Orca, then try again.',
   timeout: 'Spotify did not answer within 3 seconds.',
-  needsSetup: 'Open the Now Playing panel to connect your Spotify account.',
-  unauthenticated: 'Open the Now Playing panel to connect your Spotify account.',
+  needsSetup: 'Open the Music Bar panel to connect your Spotify account.',
+  unauthenticated: 'Open the Music Bar panel to connect your Spotify account.',
   noDevice: 'No Spotify device is active. Open Spotify on any device.',
   premium: 'Needs Spotify Premium, and your account must be on the app’s user list.',
-  rateLimited: 'Spotify asked Now Playing to slow down. It tries again in a moment.',
-  quota: 'Your Spotify app’s request quota ran out. Now Playing tries again in 5 minutes.',
+  rateLimited: 'Spotify asked Music Bar to slow down. It tries again in a moment.',
+  quota: 'Your Spotify app’s request quota ran out. Music Bar tries again in 5 minutes.',
   noOpen: 'The Spotify Web API can’t open Spotify. Open it on any device.',
   needsScopes: 'Reconnect Spotify to turn on Home, your library and Liked Songs.',
   notInstalled: 'Spotify is not installed on this Mac.',
-  cantStart: 'Now Playing can’t start Spotify on this computer. Open it on any device, or use the web player.'
+  cantStart: 'Music Bar can’t start Spotify on this computer. Open it on any device, or use the web player.'
 })
 
 // What the Apple Music backend says instead, so no Spotify wording shows while it is selected.
 export const MUSIC_MESSAGES = Object.freeze({
-  unsupported: 'Apple Music works through the Music app on macOS, so Now Playing can’t reach it on this computer. Switch to Spotify instead.',
+  unsupported: 'Apple Music works through the Music app on macOS, so Music Bar can’t reach it on this computer. Switch to Spotify instead.',
   closed: 'Music is not open. Open the Music app and try again.',
   permission:
     'Orca is not allowed to control Music. Open System Settings → Privacy & Security → Automation, turn on Music under Orca, then try again.',
   timeout: 'Music did not answer within 3 seconds.',
   notInstalled: 'The Music app was not found on this Mac.',
-  noSpotify: 'Apple Music can’t play Spotify links or URIs. Switch to Spotify in the Now Playing panel to play them.',
+  noSpotify: 'Apple Music can’t play Spotify links or URIs. Switch to Spotify in the Music Bar panel to play them.',
   // Search, the queue, devices, playlists, Home and likes: what the Web API adds for Spotify.
-  lacks: 'Apple Music can’t do that from Now Playing: it plays, pauses, skips, seeks and sets volume, shuffle and repeat in the Music app. Switch to Spotify for search, the queue, devices and your library.'
+  lacks: 'Apple Music can’t do that from Music Bar: it plays, pauses, skips, seeks and sets volume, shuffle and repeat in the Music app. Switch to Spotify for search, the queue, devices and your library.'
 })
 
 export class SpotifyError extends Error {

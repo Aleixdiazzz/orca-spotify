@@ -1,9 +1,9 @@
 // The agent skill: agent/SKILL.md, copied into the skill folders coding agents read, so they know
-// the `now-playing` CLI exists and how to use it. Installed only when the person turns on the
+// the `music-bar` CLI exists and how to use it. Installed only when the person turns on the
 // `agentSkill` setting (or presses the panel's link), and removed when they turn it off.
 //
-//   ~/.claude/skills/now-playing/SKILL.md    Claude Code
-//   ~/.agents/skills/now-playing/SKILL.md    Codex and other agents that read ~/.agents
+//   ~/.claude/skills/music-bar/SKILL.md    Claude Code
+//   ~/.agents/skills/music-bar/SKILL.md    Codex and other agents that read ~/.agents
 //
 // A folder is written only if its parent (~/.claude, ~/.agents) already exists, and removed only
 // if the SKILL.md in it is ours.
@@ -11,11 +11,11 @@ import { access, mkdir, readFile, rm, rmdir, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 
-const MARKER = '<!-- Installed by the Now Playing plugin for Orca. -->'
+const MARKER = '<!-- Installed by the Music Bar plugin for Orca. -->'
 
 export const skillTargets = (home = homedir()) => [
-  { agent: 'Claude Code', root: join(home, '.claude'), dir: join(home, '.claude', 'skills', 'now-playing') },
-  { agent: 'Codex and others', root: join(home, '.agents'), dir: join(home, '.agents', 'skills', 'now-playing') }
+  { agent: 'Claude Code', root: join(home, '.claude'), dir: join(home, '.claude', 'skills', 'music-bar') },
+  { agent: 'Codex and others', root: join(home, '.agents'), dir: join(home, '.agents', 'skills', 'music-bar') }
 ]
 
 const exists = (path) => access(path).then(() => true, () => false)

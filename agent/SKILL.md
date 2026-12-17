@@ -1,22 +1,22 @@
 ---
-name: now-playing
+name: music-bar
 description: >-
-  Control the user's music through Orca's Now Playing plugin, in Spotify or Apple Music: see
+  Control the user's music through Orca's Music Bar plugin, in Spotify or Apple Music: see
   what's playing, play, pause, skip, set volume, shuffle and repeat; with Spotify also search and
   play songs, albums, playlists or artists, queue tracks, like songs and move playback between
   devices. Use when the user asks for music, a song, a playlist, "what's playing", to pause or
   skip, or to change the volume or the speaker.
 ---
 
-# Now Playing (Spotify or Apple Music in Orca)
+# Music Bar (Spotify or Apple Music in Orca)
 
-Run `~/.orca-now-playing/now-playing`. It talks to the Now Playing plugin inside Orca, which
+Run `~/.orca-music-bar/music-bar`. It talks to the Music Bar plugin inside Orca, which
 holds the connection to Spotify or to the Music app; there is nothing to log in to or configure
-from here. It drives whichever service the user picked with the switch in the Now Playing panel;
+from here. It drives whichever service the user picked with the switch in the Music Bar panel;
 `status` says "in Apple Music" when that is the one.
 
 ```sh
-NP=~/.orca-now-playing/now-playing
+NP=~/.orca-music-bar/music-bar
 $NP status                         # what's playing (with its spotify: URI on Spotify)
 $NP play                           # resume
 $NP pause | toggle | next | previous
@@ -50,13 +50,13 @@ Add `--json` for the plugin's raw answer when you need fields or URIs to act on.
 
 The CLI prints the reason and exits non-zero. Tell the user the sentence it printed.
 
-- Exit 3, "Now Playing is not running": Orca is closed, the plugin is off, or its Agent access
-  setting is off (Orca → Settings → Plugins → Now Playing).
-- "Apple Music can't do that from Now Playing": with Apple Music selected, only play, pause,
+- Exit 3, "Music Bar is not running": Orca is closed, the plugin is off, or its Agent access
+  setting is off (Orca → Settings → Plugins → Music Bar).
+- "Apple Music can't do that from Music Bar": with Apple Music selected, only play, pause,
   skip, seek, volume, shuffle and repeat work. Searching, playing something by name, the queue,
   devices and likes need Spotify; tell the user, and let them switch if they want.
 - "This needs the Spotify Web API": search, queue, devices and likes need the user to connect
-  Spotify in the Now Playing panel. `play <uri>`, pause, skip, volume and status work without it
+  Spotify in the Music Bar panel. `play <uri>`, pause, skip, volume and status work without it
   on a Mac.
 - "No Spotify device is active" / "Spotify is not open" / "Music is not open": run `$NP open`,
   then try again. It starts the app in the background and waits for it (with the Spotify Web API,
@@ -65,6 +65,6 @@ The CLI prints the reason and exits non-zero. Tell the user the sentence it prin
 
 ## Without the CLI
 
-`~/.orca-now-playing/bridge.json` has `url` and `token`. POST `{url}/v1/request` with
+`~/.orca-music-bar/bridge.json` has `url` and `token`. POST `{url}/v1/request` with
 `Authorization: Bearer {token}`, `Content-Type: application/json` and
 `{"name": "player.state"}`; `GET {url}/v1/health` lists every request name.

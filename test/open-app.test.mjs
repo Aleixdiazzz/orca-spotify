@@ -253,7 +253,7 @@ test('web: off macOS, a device that is already there is still used', async () =>
 })
 
 test('web: an error from Spotify while looking is passed on', async () => {
-  const web_ = fakeWeb({ lists: [new SpotifyError('unauthenticated', 'Open the Now Playing panel to connect your Spotify account.')] })
+  const web_ = fakeWeb({ lists: [new SpotifyError('unauthenticated', 'Open the Music Bar panel to connect your Spotify account.')] })
   await assert.rejects(setup({ active: web_ }).opener.open(), { kind: 'unauthenticated' })
 })
 

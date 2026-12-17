@@ -7,7 +7,7 @@
 // Apple Music: every 5 s; Web API: every 30 s, or when the song should end), and takes every
 // state the panel or an agent reads in between for free through `show`. The tooltip names Apple
 // Music while it is the one playing; Spotify's stays as it was.
-export const ITEM_ID = 'now-playing'
+export const ITEM_ID = 'music-bar'
 export const CONTROL_IDS = ['previous', 'playpause', 'next']
 const TEXT_MAX = 64
 const TOOLTIP_MAX = 256

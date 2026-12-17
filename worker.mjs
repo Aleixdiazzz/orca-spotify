@@ -1,4 +1,4 @@
-// Now Playing worker: the handlers the sidebar panel calls, the status bar item, and the agent
+// Music Bar worker: the handlers the sidebar panel calls, the status bar item, and the agent
 // bridge that lets coding agents use the same handlers. All go through one backend selector:
 // AppleScript (Spotify desktop on macOS) or the Spotify Web API (any Connect device), picked by
 // the `backend` setting, or Apple's Music app on macOS when the `service` setting says so.
@@ -44,7 +44,7 @@ export default function activate(orca, deps = {}) {
   spotify.getState = async () => statusBar.show(await getState())
 
   const handlers = createPanelHandlers(spotify, { auth, apps: createAppOpener({ spotify, backends }) })
-  bridge = createAgentBridge({ handlers, version: VERSION, cliSource: file('./bin/now-playing.mjs'), log, ...deps.bridge })
+  bridge = createAgentBridge({ handlers, version: VERSION, cliSource: file('./bin/music-bar.mjs'), log, ...deps.bridge })
   const skill = createAgentSkill({ source: file('./agent/SKILL.md'), log, ...deps.skill })
 
   const setting = async (key, fallback) => {

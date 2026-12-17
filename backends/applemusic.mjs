@@ -192,7 +192,7 @@ export function createAppleMusicBackend({ exec = execFile, platform = process.pl
   // The cover of the track playing now, as a 300 px JPEG data URL, or null when it has none.
   // Read once per track: the state only says whether there is one.
   const readArtwork = async (id) => {
-    const dir = await mkdtemp(join(tmp(), 'now-playing-art-'))
+    const dir = await mkdtemp(join(tmp(), 'music-bar-art-'))
     const original = join(dir, 'original')
     const small = join(dir, 'small.jpg')
     try {

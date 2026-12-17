@@ -311,7 +311,7 @@ function panel(view, { state = 'neon', theme = 'dark', backend = 'webapi', width
   </div>`
 }
 
-// A terminal with an agent session that drives Now Playing. `lines` are [kind, text] pairs.
+// A terminal with an agent session that drives Music Bar. `lines` are [kind, text] pairs.
 function terminal(lines, { width = 640, title = 'agent · orca-spotify', style = '' } = {}) {
   const body = lines
     .map(([kind, text]) => {
@@ -383,7 +383,7 @@ function page(body, { theme = 'dark', glow = '#e0617a', glow2 = '#5b6cff' } = {}
 
 const AGENT_SESSION = [
   ['user', 'put on something with no vocals while you run the migration'],
-  ['run', 'now-playing play "night drive protocol" --album'],
+  ['run', 'music-bar play "night drive protocol" --album'],
   ['out', '▶ Night Drive Protocol · Velvet Atlas'],
   ['out', '  Neon Harbor · on MacBook Pro'],
   ['gap', ''],
@@ -396,7 +396,7 @@ const SCENES = {
     page(`
     <div style="position:absolute;left:110px;top:150px;width:640px">
       <div class="eyebrow">Plugin for Orca</div>
-      <h1>Now Playing</h1>
+      <h1>Music Bar</h1>
       <p class="lead">Spotify or Apple Music in Orca's sidebar, and in your coding agents' hands.</p>
       <div class="chips"><span class="hot">Spotify</span><span class="red">Apple Music</span><span>Your Library</span><span>Agents</span></div>
     </div>
@@ -434,7 +434,7 @@ const SCENES = {
     <div style="position:absolute;left:110px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:530px">
       <div class="eyebrow">For your agents</div>
       <h2>Your agents can pick the music too</h2>
-      <p class="lead">Claude Code, Codex or any script runs <b style="color:inherit;font-weight:600;white-space:nowrap">now-playing</b>: play, pause, skip, search, queue, like and switch speakers.</p>
+      <p class="lead">Claude Code, Codex or any script runs <b style="color:inherit;font-weight:600;white-space:nowrap">music-bar</b>: play, pause, skip, search, queue, like and switch speakers.</p>
       <ul class="feats">
         <li>Turn it on with one click in the panel</li>
         <li>Installs a skill so agents know how</li>
@@ -445,9 +445,9 @@ const SCENES = {
       ...AGENT_SESSION,
       ['gap', ''],
       ['user', 'a bit quieter, and save this one'],
-      ['run', 'now-playing volume 35'],
+      ['run', 'music-bar volume 35'],
       ['out', 'Volume 35'],
-      ['run', 'now-playing like'],
+      ['run', 'music-bar like'],
       ['out', 'Saved spotify:track:t9 to your library.']
     ], { width: 540, style: 'position:absolute;left:650px;top:190px' })}
     ${panel('player', { height: 790, zoom: 1.0, style: 'position:absolute;left:1220px;top:105px' })}`, { glow: '#1ed760', glow2: '#7a5cff' }),
@@ -467,7 +467,7 @@ const SCENES = {
 
 mkdirSync(OUT, { recursive: true })
 const only = process.argv.slice(2)
-const work = mkdtempSync(join(tmpdir(), 'now-playing-images-'))
+const work = mkdtempSync(join(tmpdir(), 'music-bar-images-'))
 try {
   for (const [name, scene] of Object.entries(SCENES)) {
     if (only.length && !only.includes(name)) continue

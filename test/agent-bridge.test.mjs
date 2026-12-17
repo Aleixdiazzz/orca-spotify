@@ -9,7 +9,7 @@ import { promisify } from 'node:util'
 import { AGENT_REQUESTS, createAgentBridge } from '../src/agent-bridge.mjs'
 import { SpotifyError } from '../src/backend.mjs'
 
-const CLI = new URL('../bin/now-playing.mjs', import.meta.url)
+const CLI = new URL('../bin/music-bar.mjs', import.meta.url)
 const run = promisify(execFile)
 
 const playing = {
@@ -51,7 +51,7 @@ let bridge
 let info
 
 before(async () => {
-  dir = mkdtempSync(join(tmpdir(), 'now-playing-bridge-'))
+  dir = mkdtempSync(join(tmpdir(), 'music-bar-bridge-'))
   bridge = createAgentBridge({ handlers, version: '9.9.9', dir, cliSource: CLI, makeToken: () => 'secret-token' })
   info = await bridge.start()
 })
@@ -86,8 +86,8 @@ test('writes a discovery file only the user can read, and the CLI next to it', (
   assert.match(info.url, /^http:\/\/127\.0\.0\.1:\d+$/)
   assert.equal(statSync(file).mode & 0o777, 0o600)
   assert.equal(statSync(dir).mode & 0o777, 0o700)
-  assert.ok(existsSync(join(dir, 'now-playing.mjs')))
-  assert.equal(statSync(join(dir, 'now-playing')).mode & 0o111, 0o111)
+  assert.ok(existsSync(join(dir, 'music-bar.mjs')))
+  assert.equal(statSync(join(dir, 'music-bar')).mode & 0o111, 0o111)
 })
 
 test('answers a request with what the panel handler returns', async () => {
@@ -130,7 +130,7 @@ test('health lists the requests', async () => {
 
 // ---------- the CLI against this bridge ----------
 
-const cli = (...args) => run(process.execPath, [CLI.pathname, ...args], { env: { ...process.env, NOW_PLAYING_BRIDGE: join(dir, 'bridge.json') } })
+const cli = (...args) => run(process.execPath, [CLI.pathname, ...args], { env: { ...process.env, MUSIC_BAR_BRIDGE: join(dir, 'bridge.json') } })
 
 test('cli: status describes the track', async () => {
   const { stdout } = await cli('status')
@@ -203,9 +203,9 @@ test('cli: an action Spotify refused exits 1 with its reason', async () => {
 })
 
 test('cli: no bridge file exits 3 and says how to fix it', async () => {
-  const error = await run(process.execPath, [CLI.pathname, 'status'], { env: { ...process.env, NOW_PLAYING_BRIDGE: join(dir, 'missing.json') } }).catch((e) => e)
+  const error = await run(process.execPath, [CLI.pathname, 'status'], { env: { ...process.env, MUSIC_BAR_BRIDGE: join(dir, 'missing.json') } }).catch((e) => e)
   assert.equal(error.code, 3)
-  assert.match(error.stderr, /Now Playing is not running/)
+  assert.match(error.stderr, /Music Bar is not running/)
 })
 
 test('stop closes the server and removes its discovery file', async () => {

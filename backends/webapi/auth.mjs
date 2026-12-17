@@ -23,7 +23,7 @@ export const SCOPES = Object.freeze([
   'user-library-modify',
   'user-follow-read'
 ])
-export const DEFAULT_PORT = 43117
+export const DEFAULT_PORT = 43118
 export const TOKENS_KEY = 'spotify.tokens'
 
 const AUTHORIZE_URL = 'https://accounts.spotify.com/authorize'

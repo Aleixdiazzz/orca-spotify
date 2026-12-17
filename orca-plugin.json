@@ -2,15 +2,15 @@
   "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
   "manifestVersion": 2,
   "execution": "trusted-worker",
-  "id": "now-playing",
-  "name": "Now Playing",
-  "version": "1.2.1",
-  "description": "Spotify or Apple Music in Orca's sidebar: Home, your library, search, queue and devices for Spotify, the Music app's player for Apple Music, plus a now-playing status bar item. Your coding agents can play, pause, search and queue too. Works with the Spotify or Music app on a Mac out of the box. Not affiliated with Spotify or Apple.",
+  "id": "music-bar",
+  "name": "Music Bar",
+  "version": "1.3.0",
+  "description": "Control Spotify or Apple Music from Orca's status bar: previous, play/pause, next and the song, plus shortcuts and palette commands. Click the song for the full player in the sidebar, with your library, search, queue and devices for Spotify. Based on Now Playing by Bautista Pessagno. Not affiliated with Spotify or Apple.",
   "author": {
-    "name": "Bautista Pessagno",
-    "url": "https://github.com/BautistaPessagno"
+    "name": "Aleix Díaz",
+    "url": "https://github.com/Aleixdiazzz"
   },
-  "repository": "https://github.com/BautistaPessagno/orca-spotify",
+  "repository": "https://github.com/Aleixdiazzz/orca-spotify",
   "license": "MIT",
   "engines": {
     "orca": ">=1.4.248"
@@ -30,7 +30,7 @@
   ],
   "cover": {
     "path": "images/cover.png",
-    "alt": "Now Playing in Orca's sidebar: the Spotify player beside the Apple Music player in the Music app's look, and an agent playing music from a terminal"
+    "alt": "Music Bar in Orca's sidebar: the Spotify player beside the Apple Music player in the Music app's look, and an agent playing music from a terminal"
   },
   "screenshots": [
     {
@@ -45,7 +45,7 @@
     },
     {
       "path": "images/agents.png",
-      "alt": "A coding agent in an Orca terminal runs now-playing to search and play an album, and the panel updates",
+      "alt": "A coding agent in an Orca terminal runs music-bar to search and play an album, and the panel updates",
       "caption": "Your agents can drive it too"
     },
     {
@@ -58,7 +58,7 @@
     "panels": [
       {
         "id": "player",
-        "title": "Now Playing",
+        "title": "Music Bar",
         "icon": "play",
         "entry": "panel/index.html"
       }
@@ -86,9 +86,9 @@
         "text": "⏭︎"
       },
       {
-        "id": "now-playing",
-        "text": "Now Playing",
-        "tooltip": "Now Playing",
+        "id": "music-bar",
+        "text": "Music Bar",
+        "tooltip": "Music Bar",
         "command": "showPanel",
         "tone": "success"
       }
@@ -97,7 +97,7 @@
       {
         "key": "service",
         "title": "Music service",
-        "description": "Which app Now Playing shows and controls. Apple Music works through the Music app on macOS. The switch at the bottom of the panel changes this too.",
+        "description": "Which app Music Bar shows and controls. Apple Music works through the Music app on macOS. The switch at the bottom of the panel changes this too.",
         "type": "string",
         "default": "spotify",
         "enum": [
@@ -112,7 +112,7 @@
       {
         "key": "backend",
         "title": "Spotify backend",
-        "description": "How Now Playing reaches Spotify. Auto uses the desktop app on macOS and the Spotify Web API elsewhere. Kept while Apple Music is selected, so switching back returns to it.",
+        "description": "How Music Bar reaches Spotify. Auto uses the desktop app on macOS and the Spotify Web API elsewhere. Kept while Apple Music is selected, so switching back returns to it.",
         "type": "string",
         "default": "auto",
         "enum": [
@@ -137,23 +137,23 @@
       {
         "key": "redirectPort",
         "title": "Redirect port",
-        "description": "Port of the login redirect, http://127.0.0.1:<port>/callback. Change it only if 43117 is taken, and add the new address to your Spotify app.",
+        "description": "Port of the login redirect, http://127.0.0.1:<port>/callback. Change it only if 43118 is taken, and add the new address to your Spotify app.",
         "type": "integer",
-        "default": 43117,
+        "default": 43118,
         "minimum": 1024,
         "maximum": 65535
       },
       {
         "key": "agentAccess",
         "title": "Agent access",
-        "description": "Let coding agents and scripts on this computer control Spotify with the now-playing command (~/.orca-now-playing/now-playing). Only this computer can reach it, with a token only you can read.",
+        "description": "Let coding agents and scripts on this computer control Spotify with the music-bar command (~/.orca-music-bar/music-bar). Only this computer can reach it, with a token only you can read.",
         "type": "boolean",
         "default": true
       },
       {
         "key": "agentSkill",
         "title": "Agent skill",
-        "description": "Teach Claude Code, Codex and other agents to use it: installs a now-playing skill in ~/.claude/skills and ~/.agents/skills. Turning this off removes it.",
+        "description": "Teach Claude Code, Codex and other agents to use it: installs a music-bar skill in ~/.claude/skills and ~/.agents/skills. Turning this off removes it.",
         "type": "boolean",
         "default": false
       }

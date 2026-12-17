@@ -37,7 +37,7 @@ function setup({ settings = { clientId: CLIENT_ID }, secrets = fakeSecrets(), re
     protection: async () => protection,
     fetchImpl: token.fetchImpl,
     now,
-    // An ephemeral port, so tests never clash with a real login on 43117.
+    // An ephemeral port, so tests never clash with a real login on 43118.
     listen: (_port, handle) => listenLoopback(0, handle)
   })
   return { auth, secrets, token }
@@ -188,7 +188,7 @@ test('the connection warns from month 5 of the 6-month login', async () => {
   assert.equal(await setup({ now: () => 155 * day }).auth.expiresSoon(), false, 'not connected')
 })
 
-test('a redirect port outside 1024–65535 falls back to 43117', async () => {
+test('a redirect port outside 1024–65535 falls back to 43118', async () => {
   const ports = []
   const auth = createAuth({
     settings: fakeSettings({ clientId: CLIENT_ID, redirectPort: 80 }),
@@ -196,8 +196,8 @@ test('a redirect port outside 1024–65535 falls back to 43117', async () => {
     listen: async (port) => (ports.push(port), { port, close() {} })
   })
   const redirect = new URL((await auth.start()).url).searchParams.get('redirect_uri')
-  assert.deepEqual(ports, [43117])
-  assert.equal(redirect, 'http://127.0.0.1:43117/callback')
+  assert.deepEqual(ports, [43118])
+  assert.equal(redirect, 'http://127.0.0.1:43118/callback')
   assert.equal((await auth.connection()).redirectUri, redirect)
 })
 

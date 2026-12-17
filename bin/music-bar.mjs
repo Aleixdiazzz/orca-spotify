@@ -1,16 +1,16 @@
 #!/usr/bin/env node
-// now-playing: control Spotify or Apple Music through Orca's Now Playing plugin, from a terminal
+// music-bar: control Spotify or Apple Music through Orca's Music Bar plugin, from a terminal
 // or an agent. It drives whichever one the panel's switch has selected.
-// The plugin copies this file to ~/.orca-now-playing/ next to a `now-playing` launcher; run that.
-// No dependencies; Node 20 or newer. `now-playing help` lists the commands.
+// The plugin copies this file to ~/.orca-music-bar/ next to a `music-bar` launcher; run that.
+// No dependencies; Node 20 or newer. `music-bar help` lists the commands.
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
-const HELP = `now-playing: control Spotify or Apple Music through Orca's Now Playing plugin.
-It drives the one selected with the switch at the bottom of the Now Playing panel.
+const HELP = `music-bar: control Spotify or Apple Music through Orca's Music Bar plugin.
+It drives the one selected with the switch at the bottom of the Music Bar panel.
 
-Usage: now-playing <command> [args] [--json]
+Usage: music-bar <command> [args] [--json]
 
 Player (Spotify and Apple Music)
   status                       What's playing (the default command)
@@ -45,7 +45,7 @@ Other
 With Apple Music selected, the Spotify-only commands answer with a sentence that says so.
 
 --json prints the plugin's raw JSON answer instead of text.
-Exit codes: 0 done, 1 the player refused or failed, 2 bad usage, 3 Now Playing not reachable.`
+Exit codes: 0 done, 1 the player refused or failed, 2 bad usage, 3 Music Bar not reachable.`
 
 const SEARCH_TYPES = ['track', 'album', 'artist', 'playlist', 'show', 'episode']
 const URI = /^spotify:(track|episode|album|playlist|artist|show):[A-Za-z0-9]+$/
@@ -57,20 +57,20 @@ class Unreachable extends Error {}
 function fail(error) {
   const code = error instanceof UsageError ? 2 : error instanceof Unreachable ? 3 : 1
   if (json) process.stdout.write(JSON.stringify({ ok: false, error: { code: error.code ?? (code === 3 ? 'unreachable' : code === 2 ? 'usage' : 'error'), message: error.message } }) + '\n')
-  else process.stderr.write(`now-playing: ${error.message}\n`)
+  else process.stderr.write(`music-bar: ${error.message}\n`)
   process.exit(code)
 }
 
 // ---------- the bridge ----------
 
 function bridge() {
-  const file = process.env.NOW_PLAYING_BRIDGE || join(homedir(), '.orca-now-playing', 'bridge.json')
+  const file = process.env.MUSIC_BAR_BRIDGE || join(homedir(), '.orca-music-bar', 'bridge.json')
   try {
     const { url, token } = JSON.parse(readFileSync(file, 'utf8'))
     if (typeof url === 'string' && typeof token === 'string') return { url, token }
   } catch {}
   throw new Unreachable(
-    'Now Playing is not running. Open Orca, and make sure the Now Playing plugin is enabled with "Agent access" on (Settings → Plugins → Now Playing).'
+    'Music Bar is not running. Open Orca, and make sure the Music Bar plugin is enabled with "Agent access" on (Settings → Plugins → Music Bar).'
   )
 }
 
@@ -85,11 +85,11 @@ async function request(name, input) {
       signal: AbortSignal.timeout(35_000)
     })
   } catch {
-    throw new Unreachable('Now Playing did not answer. Is Orca open, with the Now Playing plugin enabled?')
+    throw new Unreachable('Music Bar did not answer. Is Orca open, with the Music Bar plugin enabled?')
   }
   const body = await response.json().catch(() => null)
   if (!body?.ok) {
-    const error = new Error(body?.error?.message ?? `Now Playing answered ${response.status}.`)
+    const error = new Error(body?.error?.message ?? `Music Bar answered ${response.status}.`)
     error.code = body?.error?.code
     throw error
   }
@@ -270,7 +270,7 @@ const COMMANDS = {
   },
 
   search: async () => {
-    if (!words) throw new UsageError('search what? e.g. now-playing search "kind of blue"')
+    if (!words) throw new UsageError('search what? e.g. music-bar search "kind of blue"')
     const type = valueOf('type')
     const types = type ? type.split(',').map((t) => t.trim()) : ['track', 'album', 'artist', 'playlist']
     if (!types.every((t) => SEARCH_TYPES.includes(t))) throw new UsageError(`--type takes ${SEARCH_TYPES.join(', ')}.`)
@@ -291,7 +291,7 @@ const COMMANDS = {
   devices: async () =>
     print(await request('player.devices'), (list) => list.map((d) => `${d.active ? '●' : '○'} ${d.name} (${d.type})  ${d.id}`).join('\n') || 'No devices. Open Spotify on one.'),
   device: async () => {
-    if (!words) throw new UsageError('device takes a device name or id; see now-playing devices.')
+    if (!words) throw new UsageError('device takes a device name or id; see music-bar devices.')
     const list = await request('player.devices')
     const lower = words.toLowerCase()
     const match = list.find((d) => d.id === words) ?? list.find((d) => d.name.toLowerCase() === lower) ?? list.find((d) => d.name.toLowerCase().includes(lower))
@@ -315,5 +315,5 @@ const COMMANDS = {
 }
 
 const run = COMMANDS[name]
-if (!run) fail(new UsageError(`Unknown command “${name}”. Run now-playing help.`))
+if (!run) fail(new UsageError(`Unknown command “${name}”. Run music-bar help.`))
 else run().catch(fail)
