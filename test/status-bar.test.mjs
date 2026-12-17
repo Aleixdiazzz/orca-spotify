@@ -1,17 +1,16 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ITEM_ID, createStatusBar, statusBarView } from '../src/status-bar.mjs'
+import { CONTROL_IDS, ITEM_ID, createStatusBar, statusBarView } from '../src/status-bar.mjs'
 
 const track = { title: 'Low Tide Lanterns', artist: 'Harbor Lights', durationMs: 234_000 }
 
 test('shows the song while playing or paused, and hides otherwise', () => {
   assert.deepEqual(statusBarView({ status: 'playing', track, device: { name: 'Kitchen' } }), {
     text: 'Low Tide Lanterns · Harbor Lights',
-    icon: 'play',
-    tone: 'neutral',
+    tone: 'success',
     tooltip: 'Playing: Low Tide Lanterns by Harbor Lights on Kitchen'
   })
-  assert.equal(statusBarView({ status: 'paused', track }).icon, 'pause')
+  assert.match(statusBarView({ status: 'paused', track }).tooltip, /^Paused/)
   assert.equal(statusBarView({ status: 'stopped', track: null }), null)
   assert.equal(statusBarView({ status: 'closed', message: 'Spotify is not open.' }), null)
   assert.equal(statusBarView(null), null)
@@ -38,7 +37,8 @@ test('sends a change once, and survives an Orca without status bar updates', asy
   bar.show({ status: 'playing', track })
   bar.show({ status: 'stopped', track: null })
   await new Promise((r) => setImmediate(r))
-  assert.deepEqual(calls.map((c) => [c.id, c.visible]), [[ITEM_ID, true], [ITEM_ID, false]])
+  for (const id of [...CONTROL_IDS, ITEM_ID]) assert.deepEqual(calls.filter((c) => c.id === id).map((c) => c.visible), [true, false])
+  assert.equal(calls.find((c) => c.id === 'playpause').text, '⏸\uFE0E') // a click pauses
   fail = true
   bar.show({ status: 'paused', track })
   await new Promise((r) => setImmediate(r))

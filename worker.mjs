@@ -3,6 +3,7 @@
 // AppleScript (Spotify desktop on macOS) or the Spotify Web API (any Connect device), picked by
 // the `backend` setting, or Apple's Music app on macOS when the `service` setting says so.
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { createAppleMusicBackend } from './backends/applemusic.mjs'
 import { createAppleScriptBackend } from './backends/applescript.mjs'
 import { createAuth } from './backends/webapi/auth.mjs'
@@ -11,12 +12,13 @@ import { createClient } from './backends/webapi/client.mjs'
 import { createAgentBridge } from './src/agent-bridge.mjs'
 import { createAgentSkill } from './src/agent-skill.mjs'
 import { createAppOpener } from './src/open-app.mjs'
+import { createCommands, pluginKey } from './src/commands.mjs'
 import { createPanelHandlers } from './src/panel-protocol.mjs'
 import { createBackendSelector } from './src/select-backend.mjs'
 import { createStatusBar } from './src/status-bar.mjs'
 
 const file = (path) => new URL(path, import.meta.url)
-const VERSION = JSON.parse(readFileSync(file('./orca-plugin.json'), 'utf8')).version
+const { id: PLUGIN_ID, version: VERSION } = JSON.parse(readFileSync(file('./orca-plugin.json'), 'utf8'))
 
 let auth = null
 let bridge = null
@@ -73,6 +75,8 @@ export default function activate(orca, deps = {}) {
     }))
 
   for (const [name, handler] of Object.entries(handlers)) orca.panels.handle(name, handler)
+
+  for (const [id, run] of Object.entries(createCommands(spotify, { key: pluginKey(fileURLToPath(file('.')), PLUGIN_ID), ...deps.commands }))) orca.commands.register(id, run)
 
   orca.panels.handle('agents.info', agentInfo)
   // The panel's "Let your coding agents control …": turns on access and the skill in one click.

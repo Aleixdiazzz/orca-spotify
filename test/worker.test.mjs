@@ -13,7 +13,9 @@ const idle = { id: 'applescript', capabilities: { poll: {} }, settle: { tries: 0
 function fakeOrca(settings = {}) {
   const handlers = new Map()
   const calls = []
+  const commands = new Map()
   const orca = {
+    commands: { register: (id, fn) => (commands.set(id, fn), { dispose() {} }) },
     panels: { handle: (name, fn) => (handlers.set(name, fn), { dispose() {} }), post() {} },
     settings: { get: async (key) => settings[key], set: async (key, value) => void (settings[key] = value), onDidChange: () => ({ dispose() {} }) },
     secrets: { get: async () => null, set: async () => {}, delete: async () => {} },
@@ -25,14 +27,18 @@ function fakeOrca(settings = {}) {
     bridge: { dir: join(home, 'bridge') },
     skill: { targets: [] }
   }
-  return { orca, handlers, calls, deps, settings }
+  return { orca, handlers, commands, calls, deps, settings }
 }
 
 const manifest = JSON.parse(await import('node:fs').then((fs) => fs.readFileSync(new URL('../orca-plugin.json', import.meta.url), 'utf8')))
 
-test('contributes no palette commands or shortcuts', () => {
-  assert.equal(manifest.contributes.commands, undefined)
-  assert.equal(manifest.contributes.keybindings, undefined)
+test('registers every command the manifest declares, and nothing points at a missing one', async () => {
+  const { orca, commands, deps } = fakeOrca({ agentAccess: false })
+  activate(orca, deps)
+  await deactivate()
+  const declared = manifest.contributes.commands.map((c) => c.id)
+  assert.deepEqual([...commands.keys()].sort(), [...declared].sort())
+  for (const { command } of [...manifest.contributes.keybindings, ...manifest.contributes.statusBarItems]) assert.ok(declared.includes(command), command)
   assert.equal(manifest.publisher, undefined)
 })
 
@@ -71,8 +77,7 @@ test('answers the player panel requests and the agent link', async () => {
 })
 
 test('declares a status bar item, which keeps the worker running for agents', () => {
-  assert.deepEqual(manifest.contributes.statusBarItems.map((item) => item.id), ['now-playing'])
-  assert.equal(manifest.contributes.statusBarItems[0].command, undefined)
+  assert.deepEqual(manifest.contributes.statusBarItems.map((item) => item.id), ['previous', 'playpause', 'next', 'now-playing'])
 })
 
 test('agent access starts the bridge; agents.enable also turns the skill on', async () => {
@@ -92,7 +97,7 @@ test('every state read updates the status bar', async () => {
   activate(orca, deps)
   await handlers.get('player.state')()
   await deactivate()
-  const update = calls.find((call) => call.method === 'statusBar.update' && call.params.visible)
+  const update = calls.find((call) => call.method === 'statusBar.update' && call.params.id === 'now-playing' && call.params.visible)
   assert.equal(update.params.text, 'Song · Band')
 })
 

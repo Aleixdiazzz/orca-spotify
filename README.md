@@ -78,6 +78,21 @@ is not the app's owner, add it to the app's user list on the dashboard.
 On Linux, Orca stores the login in your keyring (gnome-keyring or KWallet). Without one, the
 login lasts only until the plugin's worker stops (5 minutes idle) and the panel says so.
 
+## Status bar, shortcuts and palette
+
+While a song is loaded, Orca's status bar shows `⏮ ⏸ ⏭` and the song. Click the song to open the
+panel. The same actions are in the command palette under "Music:", and on these shortcuts while
+Orca has the focus (`Ctrl+Option` on a Mac):
+
+| Shortcut                 | Action              |
+| ------------------------ | ------------------- |
+| `Ctrl+Alt+P`             | Play / pause        |
+| `Ctrl+Alt+Right`, `Left` | Next, previous song |
+| `Ctrl+Alt+Up`, `Down`    | Volume              |
+
+Off macOS, clicking the song needs the `orca` command on your `PATH`. That part is not tested on
+Linux or Windows.
+
 ## Agents
 
 Coding agents and scripts on your computer can control Spotify or Apple Music through the plugin,
@@ -173,7 +188,8 @@ Layout:
 - `backends/webapi/`: the Web API. `auth.mjs` (login with PKCE, loopback redirect, tokens),
   `client.mjs` (requests, token refresh, rate limits), `backend.mjs` (player state and
   commands), `library.mjs` (devices, queue, search, playlists).
-- `src/status-bar.mjs`: the status bar item; having one keeps the worker running.
+- `src/status-bar.mjs`: the status bar buttons and song; having an item keeps the worker running.
+- `src/commands.mjs`: what those buttons, the palette commands and the shortcuts run.
 - `src/agent-bridge.mjs`: the loopback server agents call, and `~/.orca-now-playing/bridge.json`.
 - `src/agent-skill.mjs`, `agent/SKILL.md`: the skill installed for Claude Code and Codex.
 - `bin/now-playing.mjs`: the `now-playing` CLI, copied to `~/.orca-now-playing/`.

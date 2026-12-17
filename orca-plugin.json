@@ -65,10 +65,32 @@
     ],
     "statusBarItems": [
       {
+        "id": "previous",
+        "text": "⏮︎",
+        "tooltip": "Previous song",
+        "command": "previous",
+        "tone": "success"
+      },
+      {
+        "id": "playpause",
+        "tooltip": "Play",
+        "command": "playpause",
+        "tone": "success",
+        "text": "▶︎"
+      },
+      {
+        "id": "next",
+        "tooltip": "Next song",
+        "command": "next",
+        "tone": "success",
+        "text": "⏭︎"
+      },
+      {
         "id": "now-playing",
-        "icon": "play",
         "text": "Now Playing",
-        "tooltip": "Now Playing"
+        "tooltip": "Now Playing",
+        "command": "showPanel",
+        "tone": "success"
       }
     ],
     "settings": [
@@ -134,6 +156,54 @@
         "description": "Teach Claude Code, Codex and other agents to use it: installs a now-playing skill in ~/.claude/skills and ~/.agents/skills. Turning this off removes it.",
         "type": "boolean",
         "default": false
+      }
+    ],
+    "commands": [
+      {
+        "id": "playpause",
+        "title": "Music: Play / Pause"
+      },
+      {
+        "id": "next",
+        "title": "Music: Next song"
+      },
+      {
+        "id": "previous",
+        "title": "Music: Previous song"
+      },
+      {
+        "id": "volumeUp",
+        "title": "Music: Volume up"
+      },
+      {
+        "id": "volumeDown",
+        "title": "Music: Volume down"
+      },
+      {
+        "id": "showPanel",
+        "title": "Music: Show player"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "playpause",
+        "key": "Ctrl+Alt+P"
+      },
+      {
+        "command": "next",
+        "key": "Ctrl+Alt+ArrowRight"
+      },
+      {
+        "command": "previous",
+        "key": "Ctrl+Alt+ArrowLeft"
+      },
+      {
+        "command": "volumeUp",
+        "key": "Ctrl+Alt+ArrowUp"
+      },
+      {
+        "command": "volumeDown",
+        "key": "Ctrl+Alt+ArrowDown"
       }
     ]
   }
