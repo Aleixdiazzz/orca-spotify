@@ -397,12 +397,27 @@ const SCENES = {
     <div style="position:absolute;left:110px;top:150px;width:640px">
       <div class="eyebrow">Plugin for Orca</div>
       <h1>Music Bar</h1>
-      <p class="lead">Spotify or Apple Music in Orca's sidebar, and in your coding agents' hands.</p>
+      <p class="lead">Spotify or Apple Music in Orca's status bar and sidebar, and in your agents' hands.</p>
       <div class="chips"><span class="hot">Spotify</span><span class="red">Apple Music</span><span>Your Library</span><span>Agents</span></div>
     </div>
     ${terminal(AGENT_SESSION.slice(0, 4), { width: 600, style: 'position:absolute;left:110px;top:590px' })}
     <div style="position:absolute;left:818px;top:84px"><div class="svc" style="--dot:#1ed760"><i></i>Spotify</div>${panel('player', { height: 790 })}</div>
     <div style="position:absolute;left:1198px;top:84px"><div class="svc" style="--dot:#fc3c44"><i></i>Apple Music</div>${panel('player', { state: 'glass', theme: 'light', backend: 'applemusic', height: 790 })}</div>`, { glow: '#ff6f91', glow2: '#2de2e6' }),
+
+  // The status bar items, redrawn large: Orca draws the real ones 24 px tall.
+  'status-bar': () => {
+    const keys = [['⌃⌥P', 'Play / pause'], ['⌃⌥→ ⌃⌥←', 'Next, previous'], ['⌃⌥↑ ⌃⌥↓', 'Volume']]
+    return page(`
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <div class="eyebrow">In the status bar</div>
+      <h2 style="margin-bottom:56px;text-align:center">Skip a song without opening the sidebar</h2>
+      <div style="display:flex;align-items:center;gap:52px;height:104px;padding:0 56px;background:#030408;border:1px solid #2a2c35;border-radius:12px;color:#86efac;font-size:38px;white-space:nowrap">
+        <span>⏮\uFE0E</span><span>⏸\uFE0E</span><span>⏭\uFE0E</span><span>Night Drive Protocol · Velvet Atlas</span>
+      </div>
+      <p class="lead" style="margin-top:28px;text-align:center">Click the song for the full player.</p>
+      <div style="display:flex;gap:64px;margin-top:56px">${keys.map(([key, label]) => `<div style="text-align:center"><div style="font-size:32px;font-weight:600;color:#f2f3f5">${key}</div><div style="margin-top:8px;font-size:22px;color:#a9adb7">${label}</div></div>`).join('')}</div>
+    </div>`, { glow: '#1ed760', glow2: '#2de2e6' })
+  },
 
   // The Music look in Orca's light and dark themes, the switch at the bottom of each.
   'apple-music': () =>

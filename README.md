@@ -37,7 +37,7 @@ had. Apple Music gets the player only: no search, queue, devices or library.
 Needs Orca 1.4.248 or newer.
 
 1. In Orca: Settings → Plugins → **Install plugin** → Git URL →
-   `https://github.com/Aleixdiazzz/orca-spotify`.
+   `https://github.com/Aleixdiazzz/orca-spotify#v1.3.0`.
 2. Full-access plugins need Orca's separate setting that allows them (off by default).
 3. Review what it asks for and click **Enable**. It asks for its own settings (the backend and
    your Client ID) and its own encrypted secrets (the Spotify login).
@@ -84,6 +84,8 @@ login lasts only until the plugin's worker stops (5 minutes idle) and the panel 
 While a song is loaded, Orca's status bar shows `⏮ ⏸ ⏭` and the song. Click the song to open the
 panel. The same actions are in the command palette under "Music:", and on these shortcuts while
 Orca has the focus (`Ctrl+Option` on a Mac):
+
+![The status bar buttons and song, enlarged, with the shortcuts](images/status-bar.png)
 
 | Shortcut                 | Action              |
 | ------------------------ | ------------------- |

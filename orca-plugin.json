@@ -34,6 +34,11 @@
   },
   "screenshots": [
     {
+      "path": "images/status-bar.png",
+      "alt": "Previous, pause and next buttons and the song in Orca's status bar, enlarged, with the keyboard shortcuts below",
+      "caption": "Music controls in the status bar, with shortcuts"
+    },
+    {
       "path": "images/library.png",
       "alt": "The panel in dark theme: Home with recently played albums and playlists, Your Library, and an album page",
       "caption": "Home, Your Library and every album, artist and playlist"
